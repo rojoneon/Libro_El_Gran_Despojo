@@ -1,0 +1,36 @@
+EL GRAN DESPOJO: SITIO DE GRAFICAS (v6)
+
+CONTENIDO
+  index.html   la pagina completa
+  img/         fotos de ciudades y portada
+  graficas/    figuras tomadas del PDF final, en la tinta del libro
+  ilus/        ilustraciones de Viridiana Montiel Perulles, recoloreadas a la tinta
+  datos/       bases en CSV (18 archivos, hechas a partir del Excel "Compartir Graficas libro El Gran Despojo")
+
+COMO PUBLICARLO (todo es estatico, no necesita base de datos ni PHP)
+  Opcion A, GitHub Pages (recomendada, es gratis y el QR impreso ya apunta a GitHub):
+    1. Sube todo el contenido de esta carpeta al repositorio de la pagina del QR (o a uno nuevo).
+    2. Settings > Pages > Deploy from a branch > main, carpeta / (root).
+    3. Para usar una direccion propia (despojo.maximojaramillo.mx): en Pages escribe el dominio en
+       "Custom domain" y en el DNS de maximojaramillo.mx crea un registro CNAME con nombre "despojo"
+       apuntando a rojoneon.github.io. Activa "Enforce HTTPS" cuando GitHub lo permita.
+  Opcion B, GoDaddy o Neubox:
+    1. En cPanel crea el subdominio despojo.maximojaramillo.mx (carpeta public_html/despojo).
+    2. Sube el contenido de esta carpeta con el Administrador de archivos.
+    3. En el DNS de maximojaramillo.mx crea el registro del subdominio que te indique el hosting
+       (A hacia la IP del servidor o CNAME hacia el host).
+
+EN WORDPRESS (maximojaramillo.mx)
+  WordPress.com no sirve esta carpeta directamente. Lo que si se puede:
+    - Crear una pagina "El gran despojo: graficas y datos" con la portada y un boton hacia
+      https://despojo.maximojaramillo.mx (o la direccion que elijas).
+    - Si tu plan permite el bloque HTML personalizado con iframes (Business o superior), se puede
+      incrustar con:
+      <iframe src="https://despojo.maximojaramillo.mx" title="El gran despojo: graficas y datos" style="width:100%;height:90vh;border:0" loading="lazy"></iframe>
+      Un iframe es mas limitado que abrir el sitio: el mapa y las graficas ampliadas se ven mas chicos.
+
+MOVER LOS NUMEROS DEL MAPA
+  Abre index.html?editar, elige el punto, haz clic en la foto y pega el texto resultante en POSICIONES.
+
+FOTOS INTERCALADAS
+  La constante INTER dice despues de que capitulo va cada foto.

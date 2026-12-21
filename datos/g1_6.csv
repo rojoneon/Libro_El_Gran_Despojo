@@ -1,0 +1,31 @@
+﻿pais_en,pais,propietario_sin_hipoteca,propietario_con_hipoteca,renta_mercado_privado,renta_subsidiada,otro_ns,suma_propietarios
+Slovak Republic,Rep. Eslovaca,0.703,0.232,0.04,0.011,0.015,0.935
+Croatia,Croacia,0.843,0.061,0.019,0.012,0.065,0.904
+Poland,Polonia,0.741,0.107,0.053,0.011,0.089,0.848
+Japan,Japón,0.578,0.262,0.116,0.039,0.006,0.84
+Iceland,Islandia,0.192,0.592,0.128,0.065,0.024,0.784
+Italy,Italia,0.652,0.1,0.162,0.021,0.064,0.752
+Spain,España,0.491,0.245,0.169,0.034,0.061,0.736
+Costa Rica,Costa Rica,0.664,0.068,0.188,0,0.079,0.732
+Norway,Noruega,0.198,0.525,0.25,0.008,0.019,0.723
+Portugal,Portugal,0.459,0.262,0.146,0.039,0.093,0.721
+OECD,OCDE,0.448,0.253,0.179,0.072,0.048,0.701
+Mexico,México,0.618,0.078,0.15,0,0.154,0.696
+Canada,Canadá,0.304,0.382,0.313,0,..,0.686
+United Kingdom,Reino Unido,0.395,0.289,0.11,0.198,0.009,0.684
+Belgium,Bélgica,0.321,0.338,0.238,0.085,0.019,0.659
+United States,Estados Unidos,0.26,0.393,0.331,0,0.016,0.653
+New Zealand,Nueva Zelanda,0.317,0.322,0.331,0,0.03,0.639
+Australia,Australia,0.314,0.313,0.317,0,0.056,0.627
+Finland,Finlandia,0.327,0.283,0.247,0.133,0.009,0.61
+France,Francia,0.346,0.239,0.192,0.199,0.023,0.585
+Sweden,Suecia,0.178,0.404,0.389,0,0.029,0.582
+Korea,Corea del sur,0.58,0,0.334,0.05,0.036,0.58
+Netherlands,Países Bajos,0.109,0.47,0.065,0.347,0.009,0.579
+Chile,Chile,0.443,0.128,0.265,0,0.165,0.571
+Türkiye,Turquía,0.557,0,0.288,0,0.154,0.557
+Denmark,Dinamarca,0.137,0.385,0.475,0,0.003,0.522
+Austria,Austria,0.314,0.165,0.437,0,0.084,0.479
+Germany,Alemania,0.243,0.167,0.519,0.035,0.036,0.41
+Switzerland,Suiza,0.047,0.335,0.562,0.049,0.006,0.382
+Colombia,Colombia,0.311,0.049,0.407,0,0.234,0.36

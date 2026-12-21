@@ -1,0 +1,169 @@
+﻿ciudad,anio,salarios_indice_2005_100,precios_vivienda_indice_2005_100
+Guadalajara,2005,100,100
+Guadalajara,2006,103,102
+Guadalajara,2007,104,106
+Guadalajara,2008,104,107
+Guadalajara,2009,86,111
+Guadalajara,2010,88,107
+Guadalajara,2011,88,106
+Guadalajara,2012,88,103
+Guadalajara,2013,92,102
+Guadalajara,2014,86,104
+Guadalajara,2015,84,102
+Guadalajara,2016,82,107
+Guadalajara,2017,78,108
+Guadalajara,2018,74,114
+Guadalajara,2019,74,122
+Guadalajara,2020,79,130
+Guadalajara,2021,87,133
+Guadalajara,2022,77,133
+Guadalajara,2023,76,142
+Guadalajara,2024,75,148
+Guadalajara,2025,63,158
+ZM del Valle de México,2005,100,100
+ZM del Valle de México,2006,107,107
+ZM del Valle de México,2007,105,111
+ZM del Valle de México,2008,101,115
+ZM del Valle de México,2009,93,118
+ZM del Valle de México,2010,88,118
+ZM del Valle de México,2011,84,122
+ZM del Valle de México,2012,82,125
+ZM del Valle de México,2013,77,126
+ZM del Valle de México,2014,64,131
+ZM del Valle de México,2015,61,136
+ZM del Valle de México,2016,60,149
+ZM del Valle de México,2017,58,154
+ZM del Valle de México,2018,53,161
+ZM del Valle de México,2019,52,172
+ZM del Valle de México,2020,62,176
+ZM del Valle de México,2021,54,169
+ZM del Valle de México,2022,56,166
+ZM del Valle de México,2023,54,175
+ZM del Valle de México,2024,60,178
+ZM del Valle de México,2025,56,182
+Monterrey,2005,100,100
+Monterrey,2006,100,104
+Monterrey,2007,101,107
+Monterrey,2008,93,109
+Monterrey,2009,76,112
+Monterrey,2010,77,109
+Monterrey,2011,67,109
+Monterrey,2012,61,109
+Monterrey,2013,61,108
+Monterrey,2014,54,108
+Monterrey,2015,50,109
+Monterrey,2016,55,116
+Monterrey,2017,56,118
+Monterrey,2018,51,123
+Monterrey,2019,56,130
+Monterrey,2020,89,135
+Monterrey,2021,84,138
+Monterrey,2022,82,138
+Monterrey,2023,82,145
+Monterrey,2024,83,155
+Monterrey,2025,78,165
+Puebla,2005,100,100
+Puebla,2006,92,103
+Puebla,2007,88,108
+Puebla,2008,88,107
+Puebla,2009,79,109
+Puebla,2010,73,106
+Puebla,2011,74,107
+Puebla,2012,73,107
+Puebla,2013,74,107
+Puebla,2014,68,109
+Puebla,2015,67,110
+Puebla,2016,71,118
+Puebla,2017,62,119
+Puebla,2018,57,124
+Puebla,2019,56,130
+Puebla,2020,58,135
+Puebla,2021,59,138
+Puebla,2022,58,139
+Puebla,2023,53,141
+Puebla,2024,64,149
+Puebla,2025,60,159
+Toluca,2005,100,100
+Toluca,2006,91,106
+Toluca,2007,90,108
+Toluca,2008,85,110
+Toluca,2009,66,114
+Toluca,2010,63,112
+Toluca,2011,68,116
+Toluca,2012,57,116
+Toluca,2013,56,115
+Toluca,2014,49,118
+Toluca,2015,55,120
+Toluca,2016,47,126
+Toluca,2017,44,127
+Toluca,2018,41,132
+Toluca,2019,37,137
+Toluca,2020,45,141
+Toluca,2021,60,141
+Toluca,2022,50,139
+Toluca,2023,72,141
+Toluca,2024,61,145
+Toluca,2025,57,148
+Tijuana,2005,100,100
+Tijuana,2006,103,104
+Tijuana,2007,100,109
+Tijuana,2008,94,110
+Tijuana,2009,79,111
+Tijuana,2010,78,106
+Tijuana,2011,79,108
+Tijuana,2012,74,107
+Tijuana,2013,64,106
+Tijuana,2014,52,107
+Tijuana,2015,53,107
+Tijuana,2016,59,113
+Tijuana,2017,53,113
+Tijuana,2018,51,118
+Tijuana,2019,53,124
+Tijuana,2020,53,131
+Tijuana,2021,49,135
+Tijuana,2022,59,139
+Tijuana,2023,49,152
+Tijuana,2024,55,164
+Tijuana,2025,52,177
+León,2005,100,100
+León,2006,96,103
+León,2007,93,107
+León,2008,87,105
+León,2009,77,107
+León,2010,71,105
+León,2011,68,106
+León,2012,66,105
+León,2013,62,105
+León,2014,66,105
+León,2015,63,107
+León,2016,66,113
+León,2017,67,114
+León,2018,64,119
+León,2019,76,126
+León,2020,78,131
+León,2021,69,133
+León,2022,62,131
+León,2023,58,136
+León,2024,66,143
+León,2025,54,154
+Querétaro,2005,100,100
+Querétaro,2006,101,107
+Querétaro,2007,94,111
+Querétaro,2008,85,113
+Querétaro,2009,89,115
+Querétaro,2010,81,113
+Querétaro,2011,71,114
+Querétaro,2012,76,112
+Querétaro,2013,76,111
+Querétaro,2014,67,114
+Querétaro,2015,67,117
+Querétaro,2016,64,125
+Querétaro,2017,61,125
+Querétaro,2018,67,129
+Querétaro,2019,54,134
+Querétaro,2020,64,139
+Querétaro,2021,60,140
+Querétaro,2022,57,139
+Querétaro,2023,44,149
+Querétaro,2024,53,158
+Querétaro,2025,49,164

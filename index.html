@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El gran despojo | Gráficas y datos del libro</title>
+<meta name="description" content="Gráficas, fuentes y datos de El gran despojo. ¿Por qué hay casas sin gente y gente sin casas?, de Máximo Ernesto Jaramillo Molina.">
+<meta property="og:title" content="El gran despojo | Gráficas y datos del libro">
+<meta property="og:description" content="Las gráficas y los datos de cada capítulo del libro.">
+<meta property="og:type" content="website">
+<!-- Para que WhatsApp, Facebook o X muestren la imagen al compartir el link,
+     cambia la ruta por la URL completa, por ejemplo:
+     https://despojo.maximojaramillo.mx/img/guadalajara.jpg -->
+<meta property="og:image" content="img/portada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F5F3;       /* fondo */
+    --panel:#FBFBF9;       /* tarjetas y panel */
+    --ink:#373535;         /* texto */
+    --muted:#7A6670;       /* texto secundario */
+    --line:#DDD3D7;        /* líneas */
+    --tinta:#6F4758;       /* tinta del libro (color de las páginas interiores) */
+    --tinta-osc:#4B2C3A;   /* tinta oscura, para sombras y botones activos */
+    --tinta-soft:#EFE6E9;  /* tinta muy clara, para fondos */
+    --radius:2px;
+    --f-titulo:'EB Garamond',Garamond,'Cormorant Garamond','Times New Roman',serif;
+    --f-texto:'Literata',Georgia,'Times New Roman',serif;
+    --f-etq:'Literata',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:70px;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-texto);line-height:1.6;overflow-x:clip;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--f-titulo);font-weight:700;line-height:1.1;margin:0 0 .5em;color:var(--tinta);}
+
+  .top{position:sticky;top:0;z-index:50;background:rgba(245,245,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--tinta);}
+  .top-in{max-width:1400px;margin:0 auto;padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{font-family:var(--f-titulo);font-size:19px;font-weight:700;letter-spacing:.14em;text-decoration:none;white-space:nowrap;color:var(--tinta);}
+  .nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{font-family:var(--f-etq);font-size:12.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent;}
+  .nav a:hover{color:var(--tinta);border-bottom-color:var(--tinta);}
+
+  .hero{max-width:1400px;margin:0 auto;padding:22px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;align-items:start;}
+  .stage-wrap{display:flex;justify-content:center;}
+  .stage{position:relative;--ar:1.333;aspect-ratio:var(--ar);width:min(100%,calc(80vh * var(--ar)));background:var(--tinta-osc);border:1px solid var(--tinta);}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .stage.editando{cursor:crosshair;outline:2px dashed var(--tinta);outline-offset:3px;}
+  .caption{font-family:var(--f-etq);font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center;font-style:italic;}
+
+  .hs{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;border-radius:50%;background:var(--paper);border:2px solid var(--tinta);color:var(--tinta);font:700 18px var(--f-titulo);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 3px rgba(245,245,243,.85),0 3px 10px rgba(30,10,20,.45);transition:transform .15s,background .15s,color .15s;}
+  .hs::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--paper);opacity:0;animation:pulso 2.4s ease-out infinite;pointer-events:none;}
+  .hs::after{content:attr(data-label);position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);background:var(--tinta-osc);color:#fff;font:500 15px/1.25 var(--f-titulo);padding:6px 10px;border-radius:var(--radius);width:max-content;max-width:230px;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5;}
+  .hs:hover,.hs:focus-visible{transform:scale(1.15);z-index:6;}
+  .hs:hover::after,.hs:focus-visible::after{opacity:1;}
+  .hs:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .hs.active{background:var(--tinta);color:#fff;border-color:var(--paper);}
+  .hs.active::before{animation:none;}
+  @keyframes pulso{0%{transform:scale(.8);opacity:.9;}100%{transform:scale(1.7);opacity:0;}}
+  @media (prefers-reduced-motion:reduce){.hs::before{animation:none;}html{scroll-behavior:auto;}}
+
+  .panel{background:var(--panel);border:1px solid var(--tinta);padding:26px 24px 28px;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow-y:auto;}
+  .kicker{font-family:var(--f-etq);font-size:11.5px;color:var(--tinta);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase;font-weight:600;}
+  .panel h1{font-size:clamp(36px,3.8vw,50px);text-transform:uppercase;letter-spacing:.02em;}
+  .panel h2{font-size:28px;}
+  .panel .hint h2{font-size:24px;}
+  .subt{font-family:var(--f-titulo);font-weight:500;font-size:22px;font-style:italic;color:var(--ink);margin:0 0 16px;line-height:1.2;}
+  .panel p{max-width:46ch;margin:0 0 14px;}
+  .lead{font-size:17px;line-height:1.5;}
+  .parte{font-family:var(--f-etq);font-size:12px;color:var(--muted);margin:-4px 0 16px;font-style:italic;}
+  .hint{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink);}
+  .volver{font-family:var(--f-etq);font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);padding:5px 9px;border-radius:var(--radius);cursor:pointer;margin-bottom:16px;}
+  .volver:hover{color:var(--tinta);border-color:var(--tinta);}
+  #detalle{display:none;}
+  #detalle.on{display:block;animation:sube .28s ease;}
+  @keyframes sube{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .d-head{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:start;margin-bottom:14px;}
+  .d-head img,.sec-ilus img{display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+  .btn{font-family:var(--f-titulo);font-weight:600;font-size:16px;text-decoration:none;color:var(--tinta);border:1px solid var(--tinta);padding:6px 14px;border-radius:var(--radius);background:transparent;cursor:pointer;transition:background .15s,color .15s;display:inline-block;}
+  .btn:hover{background:var(--tinta);color:var(--paper);}
+  .vacio{font-size:15px;color:var(--muted);}
+  .indice{margin:0 0 6px;padding:0;list-style:none;}
+  .indice li{padding:6px 0 6px 20px;position:relative;font-size:15.5px;line-height:1.4;border-bottom:1px solid var(--line);}
+  .indice li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--tinta);}
+
+  .fig{margin:0 0 22px;background:#fff;border:1px solid var(--line);padding:14px 14px 12px;}
+  .fig img.fig-img{display:block;width:100%;height:auto;cursor:zoom-in;}
+  .fig-pie{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--f-etq);font-size:12px;color:var(--muted);}
+  .fig-pie a{color:var(--tinta);text-decoration:none;}
+  .fig-pie a:hover{text-decoration:underline;}
+  .leer{margin:12px 0 0;padding:10px 12px;background:var(--tinta-soft);border-left:3px solid var(--tinta);font-size:14.5px;line-height:1.55;}
+  .leer b{font-family:var(--f-titulo);font-size:16px;color:var(--tinta);}
+  .resumen{margin:0 0 24px;padding:2px 0 2px 18px;border-left:3px solid var(--tinta);font-size:17.5px;line-height:1.7;max-width:64ch;}
+  .resumen cite{display:block;margin-top:8px;font-family:var(--f-etq);font-size:12px;font-style:italic;color:var(--muted);}
+  .panel .resumen{font-size:15.5px;line-height:1.55;margin:0 0 16px;}
+
+  #lb{display:none;position:fixed;inset:0;z-index:200;background:rgba(40,22,32,.95);overflow:auto;padding:46px 16px 24px;cursor:zoom-out;}
+  #lb.on{display:block;}
+  #lb img{display:block;margin:0 auto;width:min(100%,1300px);height:auto;background:#fff;}
+  #lb button{position:fixed;top:10px;right:14px;font:12px var(--f-etq);color:#fff;background:transparent;border:1px solid #fff;padding:6px 10px;border-radius:var(--radius);cursor:pointer;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px;}
+  .band{border-top:1px solid var(--tinta);padding:56px 0 20px;}
+  .band h2{font-size:clamp(34px,4.6vw,46px);}
+  .band .intro{font-size:18px;line-height:1.65;max-width:62ch;}
+  .sec{padding:46px 0 10px;border-top:1px solid var(--line);}
+  .sec:first-of-type{border-top:0;}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;margin-bottom:6px;}
+  .sec-ilus figcaption{font-family:var(--f-etq);font-size:11px;font-style:italic;color:var(--muted);margin-top:6px;}
+  .sec .kick{font-family:var(--f-etq);font-size:12px;color:var(--tinta);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:600;}
+  .sec .parte{margin:0 0 10px;}
+  .sec h3{font-size:clamp(30px,4vw,40px);}
+  .sec .links{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px;}
+  h3.sub{font-family:var(--f-titulo);font-size:22px;font-weight:600;color:var(--tinta);margin:22px 0 6px;}
+  .uso{font-size:24px;margin:0 0 10px;}
+  .hint p{margin:0 0 10px;}
+  img.fig-img{cursor:zoom-in;}
+
+  .ciudad{margin:34px 0 0;}
+  .ciudad .marco{position:relative;aspect-ratio:16/8;border:1px solid var(--tinta);background:var(--tinta-osc);overflow:hidden;}
+  .ciudad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ciudad figcaption{font-family:var(--f-etq);font-size:12px;font-style:italic;color:var(--muted);margin-top:8px;text-align:center;}
+  .ciudad-wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0 26px;}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--f-etq);font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+  td a{color:var(--tinta);text-decoration:none;font-family:var(--f-etq);font-size:13px;margin-right:12px;white-space:nowrap;}
+  td a:hover{text-decoration:underline;}
+  .refs{padding:0;list-style:none;margin:12px 0 26px;}
+  .refs li{padding:0 0 12px 22px;text-indent:-22px;font-size:15.5px;line-height:1.5;}
+  .cita{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--tinta);padding:16px 18px;font-size:15.5px;margin:12px 0 10px;}
+  .libro-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start;}
+  .libro-grid img{display:block;width:100%;height:auto;box-shadow:0 8px 24px rgba(40,20,30,.25);}
+  .tiendas{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px;}
+  .legal{font-size:14.5px;line-height:1.55;color:var(--ink);}
+  .legal p{margin:0 0 8px;}
+  .legal .nota{color:var(--muted);font-style:italic;margin-top:14px;}
+  footer{margin-top:60px;border-top:1px solid var(--tinta);padding:26px 20px 70px;text-align:center;font-family:var(--f-etq);font-size:12px;color:var(--muted);}
+  footer a{color:var(--ink);}
+
+  #editor{display:none;position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--tinta-osc);color:#fff;padding:12px 16px;font:12.5px var(--f-etq);}
+  #editor.on{display:block;}
+  #editor .fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  #editor select,#editor button{font:12.5px var(--f-etq);padding:6px 8px;}
+  #editor textarea{width:100%;height:96px;margin-top:8px;font:11.5px/1.4 monospace;background:#2A1520;color:#F1E6EA;border:1px solid #6b4658;padding:8px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding:16px 14px 28px;gap:18px;}
+    .panel{position:static;max-height:none;padding:22px 18px 26px;}
+    .stage{width:100%;}
+    .top-in{padding:0 14px;}
+    .wrap,.ciudad-wrap{padding:0 16px;}
+    .hs{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:16px;}
+    .sec-head{grid-template-columns:1fr;}
+    .sec-ilus{max-width:320px;order:-1;}
+    .libro-grid{grid-template-columns:1fr;}
+    .libro-grid img{max-width:220px;}
+    .ciudad .marco{aspect-ratio:4/3;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Aquí se crean los filtros de color de las fotos (los arma el código) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="filtros"></defs></svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#mapa">EL GRAN DESPOJO</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#mapa">Mapa</a>
+      <a href="#datos-mitos">Gráficas</a>
+      <a href="#descargas">Datos</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#citar">Cómo citar</a>
+      <a href="#libro">El libro</a>
+      <a href="#creditos">Créditos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ MAPA ============ -->
+<section class="hero" id="mapa">
+  <div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <img id="foto" alt="" decoding="async" style="filter:url(#f-cdmx-centro)">
+      </div>
+    </div>
+    <p class="caption" id="caption"></p>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div id="intro">
+      <h1>El gran despojo</h1>
+      <p class="subt">¿Por qué hay casas sin gente y gente sin casas?</p>
+      <p class="lead">Gráficas, mapas y bases de datos de <em>El gran despojo</em>, el libro de Máximo Ernesto Jaramillo Molina. Aquí están las figuras principales de cada capítulo tal como salen en el libro, con sus fuentes, sus datos en CSV y los textos del autor para leerlas.</p>
+      <div class="hint">
+        <h2 class="uso">Cómo usar esta página</h2>
+        <p>Cada número del mapa es una parte del libro. Toca uno para ver sus gráficas y sus fuentes. La <strong>I</strong> es la introducción, del <strong>1</strong> al <strong>8</strong> van los capítulos y la <strong>E</strong> es el epílogo; los capítulos 2 a 7 son los seis mitos.</p>
+        <p>Más abajo están todas las gráficas de cada capítulo, los datos, las fuentes y cómo citar el libro.</p>
+      </div>
+    </div>
+
+    <div id="detalle">
+      <button class="volver" id="volver" type="button">← volver</button>
+      <div class="d-head">
+        <div>
+          <h2 id="d-titulo"></h2>
+          <p class="parte" id="d-parte"></p>
+        </div>
+        <img id="d-ilus" class="fig-img" alt="" decoding="async">
+      </div>
+      <div id="d-fig"></div>
+      <div class="acciones" id="d-acc"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ GRÁFICAS POR CAPÍTULO (se generan con JS) ============ -->
+<section class="band" id="datos-mitos">
+  <div class="wrap">
+    <h2>Gráficas por capítulo</h2>
+    <p class="intro">Aquí están las gráficas principales de cada capítulo, con su número y su fuente tal como salen en el libro. Toca una imagen para verla grande.</p>
+  </div>
+  <div id="secciones"></div>
+</section>
+
+<!-- ============ DESCARGAS ============ -->
+<section class="band" id="descargas">
+  <div class="wrap">
+    <h2>Datos</h2>
+    <p class="intro">Las bases de las gráficas, en formato CSV. Cada archivo conserva las unidades de la base original: proporciones de 0 a 1, porcentajes de 0 a 100 o índices con base 100, según la figura.</p>
+    <table>
+      <thead><tr><th>Figura</th><th>Contenido</th><th>Archivo</th></tr></thead>
+      <tbody id="tabla-descargas"></tbody>
+    </table>
+    <p class="vacio" id="sin-csv"></p>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section class="band" id="fuentes">
+  <div class="wrap">
+    <h2>Fuentes de datos</h2>
+    <p class="intro">Bases que alimentan las gráficas de esta página. La bibliografía completa está en el libro.</p>
+    <ul class="refs" id="lista-refs"></ul>
+  </div>
+</section>
+
+<!-- ============ CÓMO CITAR ============ -->
+<section class="band" id="citar">
+  <div class="wrap">
+    <h2>Cómo citar</h2>
+    <p>El libro:</p>
+    <div class="cita" id="cita-libro"></div>
+    <button class="btn" type="button" data-copiar="cita-libro">Copiar cita</button>
+    <p style="margin-top:26px">Esta página y sus gráficas:</p>
+    <div class="cita" id="cita-sitio"></div>
+    <button class="btn" type="button" data-copiar="cita-sitio">Copiar cita</button>
+  </div>
+</section>
+
+<!-- ============ LIBRO ============ -->
+<section class="band" id="libro">
+  <div class="wrap">
+    <h2>El libro</h2>
+    <div class="libro-grid">
+      <img src="img/portada.jpg" alt="Portada de El gran despojo. ¿Por qué hay casas sin gente y gente sin casas?, de Máximo E. Jaramillo Molina" loading="lazy">
+      <div>
+        <p class="intro"><strong>El gran despojo. ¿Por qué hay casas sin gente y gente sin casas?</strong><br>Grijalbo / Penguin Random House, noviembre de 2026.</p>
+        <h3 class="sub">Libro impreso</h3>
+        <div class="tiendas" id="tiendas-impreso"></div>
+        <h3 class="sub">Libro electrónico</h3>
+        <div class="tiendas" id="tiendas-ebook"></div>
+        <a class="btn" href="https://maximojaramillo.mx" target="_blank" rel="noopener">Sobre el autor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRÉDITOS ============ -->
+<section class="band" id="creditos">
+  <div class="wrap legal">
+    <h2>Créditos y derechos</h2>
+    <p><strong>El gran despojo. ¿Por qué hay casas sin gente y gente sin casas?</strong></p>
+    <p>Primera edición: noviembre, 2026.</p>
+    <p>D. R. © 2026, Máximo E. Jaramillo Molina.</p>
+    <p>D. R. © 2026, derechos de edición mundiales en lengua castellana: Penguin Random House Grupo Editorial, S. A. de C. V.</p>
+    <p>D. R. © 2026, Viridiana Montiel Perulles (@vi_rito), por las ilustraciones de interiores.</p>
+    <p>ISBN: 978-607-388-027-5</p>
+    <p class="nota">Las gráficas, los mapas, los textos y las ilustraciones de esta página están tomados de la edición impresa. Fotografías de ciudades: Máximo Ernesto Jaramillo Molina.</p>
+    <p class="nota">Nota legal del libro: “Se reafirma y advierte que se encuentran reservados todos los derechos de autor y conexos sobre este libro y cualquiera de sus contenidos pertenecientes a PRHGE.”</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Máximo Ernesto Jaramillo Molina · <a href="https://maximojaramillo.mx">maximojaramillo.mx</a>
+</footer>
+
+<div id="lb" role="dialog" aria-label="Imagen ampliada"><button type="button">Cerrar ✕</button><img alt=""></div>
+
+<!-- ============ BARRA DEL MODO EDITAR (solo aparece con ?editar en la URL) ============ -->
+<div id="editor">
+  <div class="fila">
+    <strong>MODO EDITAR</strong>
+    <label>Punto a mover: <select id="ed-mito"></select></label>
+    <span>Haz clic en la foto para colocarlo. Al terminar, copia el texto y pégalo en POSICIONES.</span>
+    <button type="button" id="ed-copiar">Copiar posiciones</button>
+  </div>
+  <textarea id="ed-out" readonly></textarea>
+</div>
+
+<script>
+/* =====================================================================
+   2) LAS FOTOS DE CIUDAD
+   La primera (Ciudad de México) es el mapa con puntos. Las demás van
+   entre las secciones del texto; INTER dice después de qué capítulo.
+   "lo" y "hi" ajustan el contraste de cada foto.
+   ===================================================================== */
+const CIUDADES = [
+ {
+  "id": "cdmx-centro",
+  "nombre": "Ciudad de México",
+  "w": 1024,
+  "h": 768,
+  "lo": 0.094,
+  "hi": 0.965,
+  "alt": "Vista aérea del centro de la Ciudad de México con torres y colonias, y las montañas al fondo"
+ },
+ {
+  "id": "cdmx-periferia",
+  "nombre": "Nezahualcóyotl",
+  "w": 1200,
+  "h": 1600,
+  "lo": 0.298,
+  "hi": 0.961,
+  "alt": "Vista aérea de Nezahualcóyotl: cuadrícula de vivienda de autoconstrucción hasta el horizonte"
+ },
+ {
+  "id": "guadalajara",
+  "nombre": "Guadalajara",
+  "w": 1024,
+  "h": 768,
+  "lo": 0.035,
+  "hi": 0.973,
+  "alt": "Vista aérea de Guadalajara con barrios de baja altura y torres nuevas"
+ },
+ {
+  "id": "bogota",
+  "nombre": "Bogotá",
+  "w": 1024,
+  "h": 768,
+  "lo": 0.051,
+  "hi": 0.973,
+  "alt": "Torres de Bogotá vistas desde un piso alto"
+ },
+ {
+  "id": "paris",
+  "nombre": "París",
+  "w": 1600,
+  "h": 1200,
+  "lo": 0.008,
+  "hi": 0.961,
+  "alt": "Techos de París, con La Défense al fondo"
+ },
+ {
+  "id": "tokio",
+  "nombre": "Tokio",
+  "w": 1800,
+  "h": 1013,
+  "lo": 0.082,
+  "hi": 0.953,
+  "alt": "Tokio al amanecer: río, autopista elevada y edificios hasta el horizonte, con la Skytree"
+ },
+ {
+  "id": "chicago",
+  "nombre": "Chicago",
+  "w": 768,
+  "h": 1024,
+  "lo": 0.196,
+  "hi": 0.871,
+  "alt": "Costa del lago Míchigan en Chicago vista desde un avión, con torres frente al agua"
+ }
+];
+const INTER = {
+ "cap1": "cdmx-periferia",
+ "cap2": "bogota",
+ "cap3": "guadalajara",
+ "cap4": "paris",
+ "cap6": "tokio",
+ "cap7": "chicago"
+};
+
+/* =====================================================================
+   3) POSICIONES DE LOS PUNTOS SOBRE LA FOTO DEL MAPA
+   Porcentajes [x, y] desde la esquina superior izquierda. Para moverlos:
+   abre la página con ?editar al final de la URL, elige el punto, haz clic
+   en la foto y copia el texto que aparece abajo para pegarlo aquí.
+   ===================================================================== */
+const POSICIONES = {"cdmx-centro": {"intro": [50, 17], "cap1": [38, 60], "cap2": [20, 86], "cap3": [20, 35], "cap4": [48, 70], "cap5": [34, 50], "cap6": [10, 60], "cap7": [85, 72], "cap8": [52, 33], "epilogo": [70, 52]}};
+
+/* =====================================================================
+   4) LAS PARTES DEL LIBRO Y SUS GRÁFICAS
+   Los títulos y la numeración son los del libro. Cada imagen de graficas/
+   es la figura tal como sale en el PDF final.
+   ===================================================================== */
+const MITOS = [
+ {
+  "id": "intro",
+  "etiqueta": "I",
+  "capitulo": "Introducción",
+  "titulo": "“No tienen vivienda porque no quieren”",
+  "corto": "“No tienen vivienda porque no quieren”",
+  "mito": "",
+  "parte": "",
+  "apartados": [
+   "La lucha por la vivienda es una lucha de clases: economía política de la vivienda",
+   "“Aquí gana quien arruina a los demás”: acumulación y despojo como norma",
+   "¿Cómo hay gente que no necesita sudar para comer?",
+   "La crisis de vivienda es global"
+  ],
+  "figuras": [],
+  "ilus": "ilus/intro.jpg",
+  "resumen": {
+   "texto": "Así, gran parte de este libro se lo dediqué a derrumbar mitos sobre la vivienda. Por ejemplo, habría que dejar de comprar cafés durante 185 años para ahorrar lo que cuesta hoy una vivienda promedio en la Ciudad de México, una cifra que por sí sola desmonta el mito con el que abre el libro: que los jóvenes no poseen una vivienda porque no quieren, porque no ahorran, porque gastan mucho en avocado toast y café de Starbucks. Es la versión inmobiliaria de la narrativa meritocrática que ya documenté en mi libro anterior, Pobres porque quieren, la que intenta explicar la pobreza por la falta de esfuerzo y nunca por una dimensión estructural. El mercado no es neutral y la crisis de vivienda nunca fue un problema de esfuerzo, actitud, mérito o “talento”.",
+   "pag": "279 a 280"
+  }
+ },
+ {
+  "id": "cap1",
+  "etiqueta": "1",
+  "capitulo": "Capítulo 1",
+  "titulo": "“Poder, corrupción y mentiras”: las clases sociales alrededor del despojo de vivienda",
+  "corto": "Poder, corrupción y mentiras",
+  "mito": "",
+  "parte": "Parte I · Rentistas y latifundistas vs. inquilinos y desposeídos",
+  "apartados": [
+   "La clase rentista parasitaria: ser casero no es una profesión",
+   "Las ilusiones del propietarismo",
+   "La nueva clase inquilinaria o inquiproletariada",
+   "El Estado como cómplice del mercado"
+  ],
+  "figuras": [
+   {
+    "id": "g1_1",
+    "num": "Gráfica 1.1",
+    "titulo": "Composición de riqueza según tipo de activo en México (2019)",
+    "src": "graficas/g1_1.png",
+    "pag": "52",
+    "leer": "Cada barra corresponde a un grupo de percentiles de riqueza neta del hogar, del más pobre (izquierda) al más rico (derecha), y siempre suma 100%. Los colores dentro de la barra indican qué proporción de esa riqueza está en cada tipo de activo. Para leerla conviene fijarse en un solo color y recorrer las barras de izquierda a derecha: así se ve que la vivienda principal domina la riqueza de los percentiles medios, mientras que negocios e inversiones solo ganan peso hasta el percentil más alto.",
+    "csv": true
+   },
+   {
+    "id": "g1_3",
+    "num": "Gráfica 1.3",
+    "titulo": "Evolución de hogares inquilinos de vivienda en México",
+    "src": "graficas/g1_3.png",
+    "pag": "60",
+    "leer": "Misma lógica que la gráfica anterior mostrando el reverso de la moneda: por cada año se comparan los hogares que rentan su vivienda con los que la tienen prestada (sin pago). Ambas barras han crecido de forma constante desde 1992, lo que conviene leer junto con la Gráfica 1.2: mientras la propiedad cae, estas dos categorías suben.",
+    "csv": true
+   },
+   {
+    "id": "g1_6",
+    "num": "Gráfica 1.6",
+    "titulo": "Distribución de vivienda por tipo de tenencia (OCDE)",
+    "src": "graficas/g1_6.png",
+    "pag": "65",
+    "leer": "Cada barra es un país miembro de la OCDE, ordenado de izquierda a derecha según la suma de su porcentaje de propietarios total, de mayor a menor. Dentro de cada barra los colores se leen de abajo hacia arriba: propiedad sin deuda, propiedad con hipoteca, renta de mercado, renta subsidiada y otros. Localiza a México en la escala y compara el tamaño de su franja más oscura (renta de mercado) con la de países como Alemania o Suiza.",
+    "csv": true
+   },
+   {
+    "id": "g1_7",
+    "num": "Gráfica 1.7",
+    "titulo": "Porcentaje de hogares inquilinos (que pagan renta), según edad del jefe(a) del hogar, Nacional y CDMX (2024)",
+    "src": "graficas/g1_7.png",
+    "pag": "68",
+    "leer": "Hogares inquilinos de acuerdo con cuatro grupos de edad en el eje horizontal, cada uno con dos barras: la clara para el dato nacional, la oscura para la Ciudad de México. El eje vertical muestra el porcentaje de hogares inquilinos sobre el total de viviendas de dicha categoría. Los jóvenes viven en mayor medida en viviendas rentadas, aunque en mayor proporción en CDMX.",
+    "csv": true
+   },
+   {
+    "id": "g1_9",
+    "num": "Gráfica 1.9",
+    "titulo": "Porcentaje de hogares inquilinos (que pagan renta), según decil de ingreso per cápita, Nacional y CDMX (2024)",
+    "src": "graficas/g1_9.png",
+    "pag": "70",
+    "leer": "El eje horizontal son los deciles de ingreso per cápita, del I al X. Cada decil compara la barra clara (nacional) con la oscura (CDMX). El patrón que salta a la vista es que en CDMX la renta no cae de forma sostenida al subir el ingreso, como sí ocurre a nivel nacional: se mantiene alta incluso en los deciles más altos. Además, los hogares más pobres en CDMX tienen un nivel mucho más alto de inquilinato, frente al par nacional.",
+    "csv": true
+   },
+   {
+    "id": "g1_10",
+    "num": "Gráfica 1.10",
+    "titulo": "Distribución porcentual del principal motivo de renta de las personas de entre 20 y 29 años que habitan una vivienda alquilada",
+    "src": "graficas/g1_10.png",
+    "pag": "71",
+    "leer": "Barras horizontales: cada fila es un motivo para rentar en vez de comprar, y las dos barras (clara para hombres, oscura para mujeres) muestran qué porcentaje de cada grupo lo eligió como motivo principal. Ordénalas mentalmente de mayor a menor: la falta de acceso a crédito domina con casi la mitad de las respuestas, muy por encima de motivos de preferencia como la movilidad o el desinterés en comprar.",
+    "csv": true
+   }
+  ],
+  "ilus": "ilus/cap1.jpg",
+  "resumen": {
+   "texto": "En el capítulo 1 se mostró que la noción de propiedad privada tampoco es el derecho absoluto y casi natural que frecuentemente se presenta como incuestionable. Ninguna ley económica determina cuánta gente es propietaria y cuánta inquilina; lo determinan las acciones de despojo y las decisiones acumuladas del Estado respecto a quién construye, quién subsidia, a quién se protege. Ser casero o rentista, hay que repetirlo, no es una “profesión” ni un trabajo; es vivir a expensas del esfuerzo de otros.",
+   "pag": "280"
+  }
+ },
+ {
+  "id": "cap2",
+  "etiqueta": "2",
+  "capitulo": "Capítulo 2",
+  "titulo": "“No acceder a una vivienda es una falla individual”",
+  "corto": "No acceder a una vivienda es una falla individual",
+  "mito": "Mito 1 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "Trabajar para pagar el alquiler: ¿cuánto toma de nuestros ingresos?"
+  ],
+  "figuras": [
+   {
+    "id": "g2_2",
+    "num": "Gráfica 2.2",
+    "titulo": "Evolución del promedio de salarios y precios de viviendas en México",
+    "src": "graficas/g2_2.png",
+    "pag": "88",
+    "leer": "Misma lógica de índice base 100 que, en gráfica anterior, ahora para México y con los valores de cada año marcados sobre la línea. Sigue las dos series desde 2005: los precios de vivienda suben de forma casi ininterrumpida hasta 164, mientras los salarios caen primero y después se estancan alrededor de 77-81, muy por debajo del punto de partida.",
+    "csv": true
+   },
+   {
+    "id": "g2_3",
+    "num": "Gráfica 2.3",
+    "titulo": "Evolución del promedio de salarios y precios de viviendas en distintas ciudades de México",
+    "src": "graficas/g2_3.png",
+    "pag": "89",
+    "leer": "Un panel de ocho gráficas pequeñas, una por ciudad, todas con la misma escala (0 a 200) para que sean comparables entre sí. En cada panel, la línea oscura son los precios de vivienda y la clara los salarios, ambas indexadas a 100 en 2005; el área sombreada entre ambas es visualmente la brecha acumulada. Las ciudades están ordenadas de mayor a menor brecha, así que el panel superior izquierdo (ZM del Valle de México) es el caso más extremo y el inferior derecho (Monterrey) el menos desigual del grupo.",
+    "csv": true
+   },
+   {
+    "id": "g2_mapa",
+    "num": "Mapa 2.1",
+    "titulo": "Relación entre salarios y precios de viviendas en distintos estados de México",
+    "src": "graficas/g2_mapa.png",
+    "pag": "92",
+    "leer": "El mapa colorea cada entidad según los años que tomaría pagar una vivienda de precio promedio destinando a ello una tercera parte del salario mensual promedio; la escala va de blanco (menos años) a tono más oscuro (más años), indicada en la leyenda superior. El número dentro de cada entidad es el dato exacto. Compara el sureste, con varias entidades por encima de 50 años, contra el centro-norte, donde varias están por debajo de 33.",
+    "csv": false
+   },
+   {
+    "id": "g2_5",
+    "num": "Gráfica 2.5",
+    "titulo": "Porcentaje que ocupa el pago de alquiler sobre el ingreso, según deciles de ingreso per cápita (Nacional y CDMX, 2024)",
+    "src": "graficas/g2_5.png",
+    "pag": "95",
+    "leer": "El eje horizontal son los deciles de ingreso per cápita. Cada decil compara la barra clara (nacional) con la oscura (CDMX) y muestra qué porcentaje de su ingreso se va en el pago de alquiler. El punto que rompe el patrón está en el decil I: ahí el gasto en renta llega a comerse dos terceras partes del ingreso en CDMX.",
+    "csv": true
+   },
+   {
+    "id": "g2_6",
+    "num": "Gráfica 2.6",
+    "titulo": "Relación porcentaje de hogares que pagan renta y porcentaje del alquiler sobre ingresos totales, por entidad federativa (2024)",
+    "src": "graficas/g2_6.png",
+    "pag": "96",
+    "leer": "Cada punto es una entidad federativa, ubicada según dos variables al mismo tiempo: en el eje horizontal, qué porcentaje de su ingreso destinan los hogares inquilinos a la renta; en el vertical, qué porcentaje de los hogares totales son inquilinos. Los puntos más arriba y a la derecha, como Ciudad de México y Quintana Roo, combinan ambos problemas: mucha gente que renta y una renta que pesa mucho sobre su ingreso.",
+    "csv": true
+   },
+   {
+    "id": "g2_8",
+    "num": "Gráfica 2.8",
+    "titulo": "Cambio en porcentaje del alquiler sobre ingreso total de hogares inquilinos (que pagan renta), por entidad federativa (2008 y 2024)",
+    "src": "graficas/g2_8.png",
+    "pag": "98",
+    "leer": "Misma estructura que la gráfica anterior, pero ahora cada línea mide el cambio en el porcentaje del ingreso que los hogares inquilinos destinan a renta, no el número de inquilinos. Fíjate en los casos donde el punto oscuro (2024) queda muy a la derecha del claro (2008), como Sinaloa o Ciudad de México: ahí la carga del alquiler sobre el ingreso creció más rápido que en el resto del país.",
+    "csv": true
+   }
+  ],
+  "ilus": "ilus/cap2.jpg",
+  "resumen": {
+   "texto": "En 1968 alcanzaba con el 15% del ingreso de un hogar para pagar un crédito hipotecario común. Ese indicador, al día de hoy, ha llegado a 85%. Los ingresos crecieron 77% en seis décadas, mientras el precio de la vivienda subió 740%, y ningún esfuerzo personal revierte esa proporción, por más que insista el mito de que no acceder a una vivienda es una falla individual.",
+   "pag": "280"
+  }
+ },
+ {
+  "id": "cap3",
+  "etiqueta": "3",
+  "capitulo": "Capítulo 3",
+  "titulo": "“Los precios suben porque falta vivienda”",
+  "corto": "Los precios suben porque falta vivienda",
+  "mito": "Mito 2 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "¿Para quién se construye lo que se construye?",
+   "Latifundios urbanos en el siglo xxi: acaparamiento y concentración de la propiedad inmobiliaria"
+  ],
+  "figuras": [
+   {
+    "id": "g3_1",
+    "num": "Gráfica 3.1",
+    "titulo": "Clasificación de construcción de viviendas según categorías de RUV (total absoluto)",
+    "src": "graficas/g3_1.png",
+    "pag": "108",
+    "leer": "Barras horizontales apiladas, una por año, en valores absolutos de viviendas construidas. Cada una representa una categoría de precio según la clasificación del RUV (ver Cuadro 3.1 para los rangos exactos), de la más económica a la más cara. El desplome en la longitud total de las barras después de 2021 muestra la caída general en la construcción, no solo un cambio en su composición.",
+    "csv": true
+   },
+   {
+    "id": "g3_2",
+    "num": "Gráfica 3.2",
+    "titulo": "Clasificación de construcción de viviendas según categorías de RUV",
+    "src": "graficas/g3_2.png",
+    "pag": "109",
+    "leer": "Misma información que la gráfica 3.1 pero en porcentajes: cada barra suma 100% y muestra qué proporción de lo construido ese año cayó en cada categoría de precio. Aquí sí se aprecia el cambio de composición que la gráfica anterior no deja ver con claridad: la vivienda económica pasa de ser un tercio del total en 2010 a una fracción marginal en 2025, mientras crecen las categorías media y residencial.",
+    "csv": true
+   },
+   {
+    "id": "g3_3",
+    "num": "Gráfica 3.3",
+    "titulo": "Evolución del capital inmobiliario en construcción de vivienda en México",
+    "src": "graficas/g3_3.png",
+    "pag": "110",
+    "leer": "Barras simples, una por año, en miles de millones de pesos constantes de 2025. Es la gráfica más directa de todas: solo hay que comparar la altura de cada barra con la anterior. El capital invertido en construcción de vivienda cae de forma sostenida desde 2010, con una breve recuperación en 2021 y un nuevo mínimo en 2024.",
+    "csv": true
+   },
+   {
+    "id": "g3_mapa",
+    "num": "Mapa 3.1",
+    "titulo": "Cambio en vivienda y población en Zona Metropolitana de Guadalajara (2010 a 2020)",
+    "src": "graficas/g3_mapa.png",
+    "pag": "112",
+    "leer": "El mapa cubre la Zona Metropolitana de Guadalajara con celdas hexagonales; cada hexágono oscuro marca un polígono donde, entre 2010 y 2020, aumentó el número de viviendas y al mismo tiempo cayó la población. Las cifras de la izquierda resumen el patrón agregado: más de 33 mil viviendas nuevas y casi 149 mil habitantes menos en esos mismos polígonos. Las zonas con trama punteada señalan además dónde esa pérdida de población ocurrió cerca de equipamientos urbanos a menos de 15 minutos.",
+    "csv": false
+   },
+   {
+    "id": "g3_4",
+    "num": "Gráfica 3.4",
+    "titulo": "Distribución de hogares inquilinos y rentistas, según deciles de ingreso per cápita (2024)",
+    "src": "graficas/g3_4.png",
+    "pag": "118",
+    "leer": "Formato de pirámide poblacional: cada fila es un decil de ingreso per cápita y las barras se extienden hacia ambos lados del cero. Del lado izquierdo está el porcentaje de hogares inquilinos que pertenecen a ese decil; del lado derecho, el porcentaje de hogares rentistas, es decir, dueños que reciben ingresos por alquiler. El contraste es la lectura clave: los inquilinos se reparten de forma relativamente pareja entre deciles, mientras los rentistas se concentran casi todos en el decil X.",
+    "csv": true
+   },
+   {
+    "id": "g3_5",
+    "num": "Gráfica 3.5",
+    "titulo": "Distribución del total de ingresos por alquiler cobrados, según deciles de ingreso per cápita (2024)",
+    "src": "graficas/g3_5.png",
+    "pag": "119",
+    "leer": "Barras simples que agrupan a la población en fracciones de ingreso cada vez más finas hacia la derecha, hasta aislar al 1% más rico como categoría propia. Cada barra muestra qué porcentaje del total de ingresos por alquiler del país se queda ese grupo. La forma de la gráfica, casi plana hasta el decil VIII y disparada al final, es en sí misma el argumento: seis de cada 10 pesos que se cobran por rentas en México van al 1% más rico.",
+    "csv": true
+   }
+  ],
+  "ilus": "ilus/cap3.jpg",
+  "resumen": {
+   "texto": "Por otro lado, el mito de “impriman más viviendas” tampoco aguanta el rigor de los datos empíricos: se construye cada vez menos vivienda asequible, se concentra la oferta en departamentos de lujo, buena parte queda vacía y las inmobiliarias reportan ganancias récord de todos modos. Detrás de eso hay acaparamiento, latifundios urbanos del siglo xxi que concentran la propiedad en pocas manos mientras el discurso público insiste en que basta con construir más. No es un tema solo de construir más; es de redistribuir mejor y evitar la concentración en pocas manos.",
+   "pag": "280"
+  }
+ },
+ {
+  "id": "cap4",
+  "etiqueta": "4",
+  "capitulo": "Capítulo 4",
+  "titulo": "“Airbnb no tiene impacto en la crisis de vivienda”",
+  "corto": "Airbnb no tiene impacto en la crisis de vivienda",
+  "mito": "Mito 3 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "Airbnb no es (nunca fue) un inocente emprendimiento",
+   "Cómo Airbnb se come la vivienda",
+   "Megaeventos y gentrificación: a propósito del Mundial de 2026",
+   "Regulaciones contra Airbnb en el mundo",
+   "Airbnb en México frente al Mundial de 2026",
+   "El Estado promotor del lucro para Airbnb",
+   "Turistificación, financiarización y Gran Despojo",
+   "¿Cómo detener al monstruo de Airbnb?"
+  ],
+  "figuras": [
+   {
+    "id": "g4_1",
+    "num": "Gráfica 4.1",
+    "titulo": "Número de anuncios activos de Airbnb por zona metropolitana o ciudad (2020-2026)",
+    "src": "graficas/g4_1.png",
+    "pag": "143",
+    "leer": "Tres líneas, una por zona metropolitana, que muestran el número de anuncios activos de Airbnb en los años disponibles: 2020, 2022, 2023 y 2026. Ojo con el eje horizontal, no está espaciado de forma uniforme porque no hay dato para todos los años en las tres zonas; lo que hay que comparar es la pendiente entre los puntos disponibles.",
+    "csv": false
+   },
+   {
+    "id": "g4_3",
+    "num": "Gráfica 4.3",
+    "titulo": "Total de anuncios activos de Airbnb por municipio o entidad (2026)",
+    "src": "graficas/g4_3.png",
+    "pag": "147",
+    "leer": "Tres barras, una por zona metropolitana, en valores absolutos de anuncios activos en 2026. Cada barra se apila por municipio, de mayor a menor peso dentro de esa zona, con el total marcado arriba. El tamaño de la primera franja (el municipio principal de cada zona) frente al resto muestra qué tan concentrado está el mercado de Airbnb dentro de cada área metropolitana.",
+    "csv": false
+   }
+  ],
+  "ilus": "ilus/cap4.jpg",
+  "resumen": {
+   "texto": "De igual forma, el video viral de los anfitriones de Airbnb quejándose ante el Mundial de 2026 porque no pudieron triplicar sus ganancias como esperaban terminó de desmentir el mito de la “economía colaborativa” mejor que cualquier otro dato en este libro. La plataforma ha sido siempre un mecanismo para convertir vivienda de renta a largo plazo en cuartos de hotel que generen grandes ganancias solo por evadir la regulación hotelera, confirmado en público por sus propios beneficiarios. Si en México hay un sector que se hace rico por la evasión fiscal y de regulaciones, es el de Airbnb.",
+   "pag": "280 a 281"
+  }
+ },
+ {
+  "id": "cap5",
+  "etiqueta": "5",
+  "capitulo": "Capítulo 5",
+  "titulo": "“La gentrificación es progreso”",
+  "corto": "La gentrificación es progreso",
+  "mito": "Mito 4 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "¿Qué es en realidad la gentrificación?",
+   "El “repoblamiento” como excusa para la gentrificación",
+   "La gentrificación no son sólo los extranjeros",
+   "Gentrificación no es “progreso”"
+  ],
+  "figuras": [],
+  "ilus": "ilus/cap5.jpg",
+  "resumen": {
+   "texto": "Asimismo, quienes repiten que la “gentrificación es progreso” rara vez explican para quién. La mejora del barrio y las colonias y la expulsión de quienes lo habitaban ocurren al mismo tiempo porque son el mismo proceso: el tejido social y la comunidad que construyeron generaciones enteras se convierte en capital financiero que termina en manos del propietario rentista y el desarrollador, lejos de quien construyó el barrio.",
+   "pag": "281"
+  }
+ },
+ {
+  "id": "cap6",
+  "etiqueta": "6",
+  "capitulo": "Capítulo 6",
+  "titulo": "“Las personas desalojadas seguro lo merecían”",
+  "corto": "Las personas desalojadas seguro lo merecían",
+  "mito": "Mito 5 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "Los desalojos como espectáculo y disciplinamiento",
+   "El mito: “por algo será su culpa”",
+   "¿Qué es un desalojo forzoso?",
+   "Marcos legales para proteger contra el desalojo"
+  ],
+  "figuras": [],
+  "ilus": "ilus/cap6.jpg",
+  "resumen": {
+   "texto": "El mito de que “las personas desalojadas seguro lo merecían” solo sobrevive porque en México no existe registro público obligatorio de desalojos, y nadie puede refutar con datos algo que nunca se documenta. Esto está cambiando rápidamente en nuestro país. Pero donde sí hay registros, como en Estados Unidos, la evidencia apunta al lado contrario: los desalojos se concentran en quien tiene menos recursos para defenderse, más que en quien incumplió algún contrato.",
+   "pag": "281"
+  }
+ },
+ {
+  "id": "cap7",
+  "etiqueta": "7",
+  "capitulo": "Capítulo 7",
+  "titulo": "“Dar acceso a vivienda no es responsabilidad del Estado”",
+  "corto": "Dar acceso a vivienda no es responsabilidad del Estado",
+  "mito": "Mito 6 de 6",
+  "parte": "Parte II · Los mitos de la vivienda y el mercado inmobiliario",
+  "apartados": [
+   "“La regulación al mercado de vivienda agravaría la crisis”",
+   "El derecho a la vivienda y la obligación del Estado",
+   "Regulación del mercado de vivienda",
+   "Desmercantilización del acceso a la vivienda"
+  ],
+  "figuras": [
+   {
+    "id": "g7_1",
+    "num": "Gráfica 7.1",
+    "titulo": "Distribución de respuestas sobre si es responsabilidad del gobierno garantizar vivienda digna para quienes no pueden pagarla",
+    "src": "graficas/g7_1.png",
+    "pag": "201",
+    "leer": "Barras horizontales apiladas al 100%, una por país, ordenadas de mayor a menor apoyo a que el gobierno garantice vivienda digna. Los cuatro tonos van de acuerdo total (izquierda) a desacuerdo total (derecha); el número dentro de cada segmento es el porcentaje exacto. México no aparece en esta encuesta comparada; útil para contrastar el caso mexicano, presentado en otras gráficas del libro, contra el consenso internacional.",
+    "csv": true
+   },
+   {
+    "id": "g7_2",
+    "num": "Gráfica 7.2",
+    "titulo": "Proporción de viviendas de alquiler social con respecto al número total de viviendas en el país",
+    "src": "graficas/g7_2.png",
+    "pag": "212",
+    "leer": "Barras simples ordenadas de mayor a menor, una por país, con el porcentaje de viviendas de alquiler social sobre el total de viviendas de cada país. La escala hace evidente la distancia entre modelos: Países Bajos por encima de 34%, México prácticamente en cero. Es el dato que resume, en una sola cifra por país, la ausencia casi total de vivienda pública de alquiler en el caso mexicano.",
+    "csv": true
+   }
+  ],
+  "ilus": "ilus/cap7.jpg",
+  "resumen": {
+   "texto": "El mito de que “garantizar el acceso a la vivienda no es responsabilidad del Estado” invierte la causalidad: primero se ausenta el Estado, y esa ausencia, naturalizada, es la que sostiene el mito. En México, donde el Estado se hizo a un lado durante décadas, el mito sigue vivo pese a que el derecho a la vivienda está inscrito en la Constitución desde hace años.",
+   "pag": "281"
+  }
+ },
+ {
+  "id": "cap8",
+  "etiqueta": "8",
+  "capitulo": "Capítulo 8",
+  "titulo": "“Invierte, el departamento se paga solo”: financiarización y viviendas que dejan de ser hogar",
+  "corto": "Invierte, el departamento se paga solo",
+  "mito": "",
+  "parte": "Parte III · El despojo en la era de la financiarización",
+  "apartados": [
+   "La financiarización de la vivienda es un problema global",
+   "Viviendas vacías en un país sin vivienda",
+   "El Estado cómplice: gobernar para el capital",
+   "La financiarización no es inevitable"
+  ],
+  "figuras": [],
+  "ilus": "ilus/cap8.jpg",
+  "resumen": {
+   "texto": "Por último, el capítulo 8 abre con una frase de anuncio inmobiliario, que “el depa se paga solo”, y termina mostrando quién paga en realidad: los inquilinos que dedican la mitad de su salario a la renta, las familias desplazadas, los jóvenes que volvieron a vivir con sus padres porque la ciudad los expulsó. La vivienda vista como un activo de inversión y no un hogar es tal vez lo más grave que ha pasado para este derecho en las últimas décadas. La financiarización de la vivienda siempre ha sido una decisión política.",
+   "pag": "281"
+  }
+ },
+ {
+  "id": "epilogo",
+  "etiqueta": "E",
+  "capitulo": "Epílogo",
+  "titulo": "Recuperar la ciudad robada",
+  "corto": "Recuperar la ciudad robada",
+  "mito": "",
+  "parte": "",
+  "apartados": [
+   "Del despojo y la mercancía al derecho para todas",
+   "Reconocer(nos): Construcción de un sujeto político",
+   "Luchar: “Menos renta, más felicidad”: La lucha por la vivienda es una lucha de clases",
+   "Organizar: Vivienda para vivir, no para invertir",
+   "Regular: No existe una mano invisible en el mercado de vivienda",
+   "Desmercantilizar: Vivienda pública para todos",
+   "Cooperar: Imaginando la vivienda como bien común",
+   "Recuperar la ciudad robada"
+  ],
+  "figuras": [],
+  "ilus": "ilus/epilogo.jpg"
+ }
+];
+
+/* =====================================================================
+   5) FUENTES, CITAS Y TIENDAS
+   ===================================================================== */
+const FUENTES = [
+ "ENIGH: Encuesta Nacional de Ingresos y Gastos de los Hogares, INEGI (1992 a 2024). Capítulos 1, 2 y 3.",
+ "ENOE: Encuesta Nacional de Ocupación y Empleo, INEGI (2025). Capítulo 2.",
+ "ENFIH: Encuesta Nacional sobre las Finanzas de los Hogares (2019). Capítulo 1.",
+ "SHF: Índice SHF de Precios de la Vivienda, Sociedad Hipotecaria Federal (2025 y 2026). Capítulo 2.",
+ "RUV: Registro Único de Vivienda (2010 a 2025). Capítulo 3.",
+ "Evalúa CDMX (2024) y Observatorio de Ciudades (2022). Capítulo 3.",
+ "AirDNA (2021 y 2026) e Inside Airbnb. Capítulo 4.",
+ "ISSP, International Social Survey Programme, GESIS (2018). Capítulo 7.",
+ "Affordable Housing Database, OCDE (2026). Capítulo 7.",
+ "Sánchez Ortega (2025), análisis de la ENVI. Capítulo 1.",
+ "De la Peña, A. (2021). <em>La ciudad inhabitable</em>. Capítulo 8."
+];
+const CITA_LIBRO = "Jaramillo Molina, M. E. (2026). <em>El gran despojo. ¿Por qué hay casas sin gente y gente sin casas?</em> (1.ª ed.). Grijalbo / Penguin Random House Grupo Editorial. ISBN 978-607-388-027-5.";
+const TIENDAS_IMPRESO = [
+ [
+  "Penguin Libros",
+  "https://www.penguinlibros.com/mx/economia-politica-y-actualidad/641307-libro-el-gran-despojo-9786073880275"
+ ],
+ [
+  "Amazon México",
+  "https://www.amazon.com.mx/gran-despojo-%C2%BFPor-casas-gente/dp/6073880278"
+ ],
+ [
+  "Gandhi",
+  "https://www.gandhi.com.mx/el-gran-despojo-9786073880275/p"
+ ],
+ [
+  "Péndulo",
+  "https://pendulo.com/libro/el-gran-despojo_495570"
+ ],
+ [
+  "El Sótano",
+  "https://www.elsotano.com/libro-el-gran-despojo-por-que-hay-casas-sin-gente-y-gente-sin-casas-10736362"
+ ],
+ [
+  "Buscalibre",
+  "https://www.buscalibre.com.mx/libro-el-gran-despojo/9786073880275/p/69378004"
+ ]
+];
+const TIENDAS_EBOOK = [
+ [
+  "Porrúa",
+  "https://porrua.mx/el-gran-despojo-9786073880282.html"
+ ],
+ [
+  "Apple Books",
+  "https://books.apple.com/us/book/el-gran-despojo/id6825159013"
+ ],
+ [
+  "Google Play Libros",
+  "https://play.google.com/store/books/details?id=dKkeEgAAQBAJ"
+ ]
+];
+
+/* =====================================================================
+   A PARTIR DE AQUÍ ESTÁ EL CÓDIGO. No necesitas tocarlo.
+   ===================================================================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const el = (tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- filtro de tinta para las fotos ----------
+   Dos tonos más un medio, todos en la tinta del libro. */
+const PARADAS = [[0,"#3A2230"],[0.55,"#6F4758"],[1,"#F3EAEC"]];
+const hexRGB = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function tablaDe(paradas,n=9,gamma=0.92){
+  const R=[],G=[],B=[];
+  for(let i=0;i<n;i++){
+    const t=Math.pow(i/(n-1),gamma);
+    let a=paradas[0], b=paradas[paradas.length-1];
+    for(let k=0;k<paradas.length-1;k++){ if(t>=paradas[k][0] && t<=paradas[k+1][0]){ a=paradas[k]; b=paradas[k+1]; break; } }
+    const u=(t-a[0])/((b[0]-a[0])||1), ca=hexRGB(a[1]), cb=hexRGB(b[1]);
+    R.push((ca[0]+(cb[0]-ca[0])*u).toFixed(4)); G.push((ca[1]+(cb[1]-ca[1])*u).toFixed(4)); B.push((ca[2]+(cb[2]-ca[2])*u).toFixed(4));
+  }
+  return [R.join(" "),G.join(" "),B.join(" ")];
+}
+function crearFiltros(){
+  const [R,G,B]=tablaDe(PARADAS); let s="";
+  CIUDADES.forEach(c=>{
+    const pend=1/Math.max(0.05,(c.hi-c.lo)), inter=-c.lo*pend;
+    s+=`<filter id="f-${c.id}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="linear" slope="${pend.toFixed(3)}" intercept="${inter.toFixed(3)}"/><feFuncG type="linear" slope="${pend.toFixed(3)}" intercept="${inter.toFixed(3)}"/><feFuncB type="linear" slope="${pend.toFixed(3)}" intercept="${inter.toFixed(3)}"/></feComponentTransfer>
+      <feComponentTransfer><feFuncR type="table" tableValues="${R}"/><feFuncG type="table" tableValues="${G}"/><feFuncB type="table" tableValues="${B}"/></feComponentTransfer>
+    </filter>`;
+  });
+  $("#filtros").innerHTML=s;
+}
+
+/* ---------- figuras ---------- */
+const urlDatos = f => "datos/"+f.id+".csv";
+function figuraEl(f, opts={}){
+  const fig = el("figure","fig");
+  fig.insertAdjacentHTML("beforeend", `<img class="fig-img" src="${esc(f.src)}" alt="${esc(f.num+". "+f.titulo)}" loading="lazy">`);
+  fig.appendChild(el("div","fig-pie",`<span>Libro, p. ${esc(f.pag)}</span>${f.csv?`<a href="${esc(urlDatos(f))}" download>Datos (CSV)</a>`:""}`));
+  if(f.leer && !opts.compacto) fig.appendChild(el("p","leer",`<b>Cómo leer esta gráfica.</b> ${esc(f.leer)}`));
+  return fig;
+}
+
+/* ---------- ampliar imágenes ---------- */
+const lb=$("#lb");
+document.addEventListener("click",e=>{
+  if(e.target.matches("img.fig-img")){ $("img",lb).src=e.target.src; $("img",lb).alt=e.target.alt; lb.classList.add("on"); }
+  else if(lb.classList.contains("on")) lb.classList.remove("on");
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remove("on"); });
+
+/* ---------- mapa (una sola foto) ---------- */
+const stage=$("#stage"), foto=$("#foto"), caption=$("#caption");
+const CIUDAD_MAPA = CIUDADES[0];
+let mitoActivo = null;
+const params = new URLSearchParams(location.search);
+const editando = params.has("editar") || location.hash==="#editar";
+
+function dibujarMapa(){
+  const c=CIUDAD_MAPA;
+  stage.style.setProperty("--ar", c.w/c.h);
+  foto.src = "img/"+c.id+".jpg"; foto.alt = c.alt;
+  caption.textContent = c.nombre;
+  dibujarPuntos();
+}
+function dibujarPuntos(){
+  stage.querySelectorAll(".hs").forEach(h=>h.remove());
+  const pos = POSICIONES[CIUDAD_MAPA.id] || {};
+  MITOS.forEach(m=>{
+    const p = pos[m.id]; if(!p) return;
+    const b = el("button","hs"+(m.id===mitoActivo?" active":""), m.etiqueta);
+    b.type="button"; b.dataset.id=m.id; b.dataset.label=m.corto;
+    b.setAttribute("aria-label", m.capitulo+": "+m.corto);
+    b.style.left=p[0]+"%"; b.style.top=p[1]+"%";
+    b.addEventListener("click",e=>{
+      e.stopPropagation();
+      if(editando){ $("#ed-mito").value=m.id; return; }
+      abrirMito(m.id);
+    });
+    stage.appendChild(b);
+  });
+}
+
+/* ---------- panel ---------- */
+function indiceEl(m){
+  if(!m.apartados || !m.apartados.length) return null;
+  const ul=el("ul","indice"); m.apartados.forEach(a=>ul.appendChild(el("li",null,esc(a)))); return ul;
+}
+function resumenEl(m){
+  if(!m.resumen) return null;
+  const q=el("blockquote","resumen",esc(m.resumen.texto));
+  q.appendChild(el("cite",null,"Del epílogo del libro, p. "+esc(m.resumen.pag)));
+  return q;
+}
+function abrirMito(id, desplazar=true){
+  const m = MITOS.find(x=>x.id===id); if(!m) return;
+  mitoActivo = id;
+  stage.querySelectorAll(".hs").forEach(h=>h.classList.toggle("active", h.dataset.id===id));
+  $("#d-titulo").textContent = m.titulo;
+  $("#d-parte").textContent = (m.parte||"") + (m.mito ? (m.parte?" · ":"")+m.mito : "");
+  $("#d-ilus").src = m.ilus; $("#d-ilus").alt = "Ilustración de Viridiana Montiel Perulles para "+m.capitulo.toLowerCase();
+  const cont=$("#d-fig"); cont.innerHTML="";
+  if(m.figuras[0]) cont.appendChild(figuraEl(m.figuras[0], {compacto:true}));
+  else {
+    const r=resumenEl(m); if(r) cont.appendChild(r);
+    const ix=indiceEl(m); if(ix){ cont.appendChild(el("p","vacio","Dentro del capítulo:")); cont.appendChild(ix); }
+  }
+  const acc=$("#d-acc"); acc.innerHTML="";
+  const n=m.figuras.length;
+  const etq = n>1 ? `Ver las ${n} gráficas ↓` : (n===1 ? "Ver la sección completa ↓" : "Ver la sección ↓");
+  acc.appendChild(Object.assign(el("a","btn",etq),{href:"#sec-"+m.id}));
+  $("#intro").style.display="none";
+  const d=$("#detalle"); d.classList.remove("on"); void d.offsetWidth; d.classList.add("on");
+  if(desplazar && window.matchMedia("(max-width:900px)").matches){
+    $("#panel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+$("#volver").addEventListener("click",()=>{
+  mitoActivo=null;
+  $("#detalle").classList.remove("on"); $("#intro").style.display="block";
+  stage.querySelectorAll(".hs").forEach(h=>h.classList.remove("active"));
+  if(window.matchMedia("(max-width:900px)").matches) $("#mapa").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- secciones largas, con fotos de ciudad entre ellas ---------- */
+function ciudadEl(c){
+  const f=el("figure","ciudad");
+  const marco=el("div","marco");
+  const im=el("img"); im.src="img/"+c.id+".jpg"; im.alt=c.alt; im.loading="lazy"; im.style.filter=`url(#f-${c.id})`;
+  marco.appendChild(im); f.appendChild(marco);
+  f.appendChild(el("figcaption",null,esc(c.nombre)));
+  const w=el("div","ciudad-wrap"); w.appendChild(f); return w;
+}
+function dibujarSecciones(){
+  const cont=$("#secciones");
+  MITOS.forEach(m=>{
+    const s=el("section","sec"); s.id="sec-"+m.id;
+    const cab=el("div","sec-head");
+    const tx=el("div");
+    tx.appendChild(el("h3",null,esc(m.titulo)));
+    if(m.parte) tx.appendChild(el("p","parte",esc(m.parte+(m.mito?" · "+m.mito:""))));
+    cab.appendChild(tx);
+    cab.appendChild(el("figure","sec-ilus",`<img class="fig-img" src="${esc(m.ilus)}" alt="Ilustración de Viridiana Montiel Perulles para ${esc(m.capitulo.toLowerCase())}" loading="lazy"><figcaption>Ilustración: Viridiana Montiel Perulles</figcaption>`));
+    s.appendChild(cab);
+    const r=resumenEl(m); if(r) s.appendChild(r);
+    m.figuras.forEach(f=> s.appendChild(figuraEl(f)));
+    const ix=indiceEl(m);
+    if(ix){ s.appendChild(el("h3","sub","Dentro del capítulo")); s.appendChild(ix); }
+    const l=el("div","links");
+    l.appendChild(Object.assign(el("a","btn","↑ Volver al mapa"),{href:"#mapa"}));
+    s.appendChild(l);
+    const wrap=el("div","wrap"); wrap.appendChild(s); cont.appendChild(wrap);
+    const cid=INTER[m.id];
+    if(cid){ const c=CIUDADES.find(x=>x.id===cid); if(c) cont.appendChild(ciudadEl(c)); }
+  });
+}
+
+/* ---------- datos, fuentes, citas, tiendas ---------- */
+function dibujarExtras(){
+  const tb=$("#tabla-descargas");
+  MITOS.forEach(m=> m.figuras.filter(f=>f.csv).forEach(f=>{
+    const tr=el("tr");
+    tr.innerHTML=`<td>${esc(f.num)}</td><td><strong>${esc(m.capitulo)}.</strong> ${esc(f.titulo)}</td><td><a href="${esc(urlDatos(f))}" download>${esc(f.id)}.csv</a></td>`;
+    tb.appendChild(tr);
+  }));
+  const sin = MITOS.flatMap(m=>m.figuras).filter(f=>!f.csv).map(f=>f.num);
+  if(sin.length) $("#sin-csv").textContent = "Sin archivo CSV en esta página: " + sin.join(", ") + ".";
+  const ul=$("#lista-refs"); FUENTES.forEach(r=> ul.appendChild(el("li",null,r)));
+  $("#cita-libro").innerHTML = CITA_LIBRO;
+  const url = (location.origin && location.origin!=="null") ? location.origin+location.pathname : "[URL de la página]";
+  $("#cita-sitio").innerHTML = `Jaramillo Molina, M. E. (2026). <em>El gran despojo: gráficas y datos del libro</em> [Sitio web]. ${url}`;
+  document.querySelectorAll("[data-copiar]").forEach(b=> b.addEventListener("click",()=>{
+    const txt = document.getElementById(b.dataset.copiar).innerText;
+    const ok = ()=>{ const t=b.textContent; b.textContent="Copiado"; setTimeout(()=>b.textContent=t,1500); };
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok); else { const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); ok(); }
+  }));
+  const tienda=(cont,lista)=>lista.forEach(([n,u])=>$(cont).appendChild(Object.assign(el("a","btn",esc(n)),{href:u,target:"_blank",rel:"noopener"})));
+  tienda("#tiendas-impreso",TIENDAS_IMPRESO); tienda("#tiendas-ebook",TIENDAS_EBOOK);
+}
+
+/* ---------- modo editar (?editar) ---------- */
+function iniciarEditor(){
+  $("#editor").classList.add("on"); stage.classList.add("editando");
+  const sel=$("#ed-mito");
+  MITOS.forEach(m=> sel.appendChild(Object.assign(el("option",null,esc(m.etiqueta+". "+m.corto)),{value:m.id})));
+  const volcar=()=>{
+    const p=POSICIONES[CIUDAD_MAPA.id]||{};
+    $("#ed-out").value = "const POSICIONES = {\n  \""+CIUDAD_MAPA.id+"\": { "+MITOS.map(m=> p[m.id]?`${m.id}:[${p[m.id][0]},${p[m.id][1]}]`:null).filter(Boolean).join(", ")+" }\n};";
+  };
+  volcar();
+  stage.addEventListener("click",e=>{
+    const r=stage.getBoundingClientRect();
+    const x=+(((e.clientX-r.left)/r.width)*100).toFixed(1), y=+(((e.clientY-r.top)/r.height)*100).toFixed(1);
+    (POSICIONES[CIUDAD_MAPA.id] = POSICIONES[CIUDAD_MAPA.id]||{})[sel.value]=[x,y];
+    dibujarPuntos(); volcar();
+  });
+  $("#ed-copiar").addEventListener("click",()=>{ $("#ed-out").select(); document.execCommand("copy"); });
+}
+
+/* ---------- arranque ---------- */
+crearFiltros(); dibujarMapa(); dibujarSecciones(); dibujarExtras();
+if(editando) iniciarEditor();
+const m0 = params.get("mito"); if(m0) abrirMito(m0,false);
+</script>
+</body>
+</html>
